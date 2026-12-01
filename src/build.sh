@@ -18,7 +18,9 @@ sed -n '/^## References$/,/^## Figures/p' references.md \
   | sed -E 's#<sub>([^<>]*)</sub>#~\1~#g; s#<sup>([^<>]*)</sup>#^\1^#g' \
   > build/refs.md
 
-cat meta.yaml build/body.md build/refs.md > build/paper.md
+# Blank lines between the parts: a part that ends without one would glue the
+# next heading ("## References") onto its last paragraph.
+{ cat meta.yaml; echo; cat build/body.md; echo; cat build/refs.md; } > build/paper.md
 # reference.docx tightens the spacing of the Title/Subtitle/Author/Date styles
 # so that the whole Abstract fits on page 1 — the adjustment that used to be made
 # by hand in Word after every build.  Absence of the file is an error, not a
