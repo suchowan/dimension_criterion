@@ -25,6 +25,7 @@ existence proof.
 | | |
 |---|---|
 | **The paper — English (canonical)** | [manuscript.pdf](manuscript.pdf) |
+| The paper — English, Markdown edition | [manuscript_en.md](manuscript_en.md) · [Table 1: where the factors sit](manuscript_en.md#66-where-the-factors-sit) |
 | **The paper — Japanese translation (日本語版)** | [manuscript_ja.md](manuscript_ja.md) |
 | Sources and build scripts | [`src/`](src/) |
 | Figures | [`fig/`](fig/) |
@@ -40,12 +41,13 @@ The English version is canonical; where the two differ, the English governs.
 ```sh
 cd src
 ./build.sh          # → build/paper.docx   (English; convert to PDF in Word)
+./build_en_md.sh    # → ../manuscript_en.md (English, GitHub-facing)
 ./build_ja_md.sh    # → ../manuscript_ja.md (Japanese, GitHub-facing)
 ```
 
 `build.sh` translates the `<sub>`/`<sup>` markup into pandoc's native syntax —
 pandoc's docx writer silently drops raw HTML, which would lose every subscript.
-`build_ja_md.sh` performs the reverse kind of adaptation for GitHub: explicit
+`build_en_md.sh` and `build_ja_md.sh` perform the reverse kind of adaptation for GitHub: explicit
 `<img width>` in place of pandoc's `{width=}` attribute, and captions as
 visible paragraphs rather than alt text.
 
